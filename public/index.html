@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vercel Cloud Browser</title>
+    <style>
+        * { box-sizing: border-box; }
+        body, html { margin: 0; padding: 0; height: 100%; font-family: sans-serif; background: #121212; color: white; overflow: hidden; }
+        .nav { height: 60px; background: #1f1f1f; display: flex; align-items: center; padding: 0 20px; gap: 10px; border-bottom: 1px solid #333; }
+        input { flex: 1; padding: 12px; border-radius: 8px; border: 1px solid #444; background: #000; color: #fff; outline: none; }
+        button { padding: 10px 20px; border-radius: 8px; border: none; background: #0070f3; color: white; cursor: pointer; font-weight: bold; }
+        iframe { width: 100%; height: calc(100% - 60px); border: none; background: white; }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <input type="text" id="urlInput" placeholder="Enter URL (e.g. bbc.com)" onkeydown="if(event.key==='Enter') navigate()">
+        <button onclick="navigate()">Browse</button>
+    </div>
+    <iframe id="browser"></iframe>
+    <script>
+        function navigate() {
+            const val = document.getElementById('urlInput').value;
+            if(!val) return;
+            document.getElementById('browser').src = '/proxy?url=' + encodeURIComponent(val);
+        }
+    </script>
+</body>
+</html>
